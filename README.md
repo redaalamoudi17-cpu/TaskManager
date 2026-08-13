@@ -1,59 +1,48 @@
-# TaskManager
+# Task Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+A task management web application built with Angular using a Micro-Frontend architecture.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Add new tasks
+- Delete tasks
+- Mark tasks as completed
+- View task statistics
+- AI-powered task analysis
+- Task category and priority suggestions
 
-```bash
-ng serve
-```
+## Technologies
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular
+- TypeScript
+- HTML / CSS
+- Module Federation
+- Micro-Frontend Architecture
+- REST API
+- FastAPI
+- Semantic Kernel
+- Ollama
+- Docker
+- Git & GitHub
+- GitHub Actions (CI)
 
-## Code scaffolding
+## Project Architecture
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The system consists of three main applications:
 
-```bash
-ng generate component component-name
-```
+1. **TaskManager** - Main Angular application
+2. **TaskStats** - Angular Micro-Frontend for task statistics
+3. **TaskAiService** - Python/FastAPI AI service for task analysis
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## AI Integration
 
-```bash
-ng generate --help
-```
+The application communicates with a separate AI microservice built with FastAPI and Semantic Kernel. Ollama is used to run the AI model locally.
 
-## Building
+The AI service analyzes tasks and suggests information such as:
 
-To build the project run:
+- Category
+- Priority
 
-```bash
-ng build
-```
+## Author
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Reda Alamoudi
