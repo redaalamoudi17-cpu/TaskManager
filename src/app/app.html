@@ -1,0 +1,91 @@
+<div class="container">
+
+  <h1>Task Manager</h1>
+
+  <div class="add-task">
+    <input
+      type="text"
+      placeholder="Enter a new task"
+      [(ngModel)]="newTask"
+      (keyup.enter)="addTask()"
+    >
+
+    <button (click)="addTask()">
+      Add Task
+    </button>
+  </div>
+
+  <h2>My Tasks</h2>
+
+  <ul class="task-list">
+
+    @for (task of tasks; track task.id) {
+      <li>
+
+        <input
+          type="checkbox"
+          [(ngModel)]="task.completed"
+        >
+
+        <span [class.completed]="task.completed">
+          {{ task.name }}
+        </span>
+
+        <button
+          class="delete-button"
+          (click)="deleteTask(task.id)"
+        >
+          Delete
+        </button>
+
+      </li>
+    } @empty {
+      <p class="empty-message">
+        No tasks yet.
+      </p>
+    }
+
+  </ul>
+
+  <hr>
+
+  <a href="/stats">Open Task Statistics</a>
+
+  <div class="ai-section">
+
+    <h2>AI Task Analyzer</h2>
+
+    <p>
+      Enter a task and let AI suggest its category and priority.
+    </p>
+
+    <div class="ai-input">
+
+      <input
+        type="text"
+        placeholder="Example: Fix critical login bug"
+        [(ngModel)]="aiTask"
+        (keyup.enter)="analyzeTask()"
+      >
+
+      <button
+        (click)="analyzeTask()"
+        [disabled]="aiLoading"
+      >
+        {{ aiLoading ? 'Analyzing...' : 'Analyze with AI' }}
+      </button>
+
+    </div>
+
+    @if (aiResult) {
+      <div class="ai-result">
+        <h3>AI Result</h3>
+        <pre>{{ aiResult }}</pre>
+      </div>
+    }
+
+  </div>
+
+</div>
+
+<router-outlet />
